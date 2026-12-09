@@ -1,0 +1,2 @@
+# Additional Python dependency used to generate diagrams/database_workflow.png
+pillow==12.2.0
