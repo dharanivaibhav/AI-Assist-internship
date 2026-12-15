@@ -1,0 +1,53 @@
+====================================================================
+TASK 8: REFACTOR SAFELY - UNIT TEST RESULTS
+====================================================================
+
+1. BASELINE TEST RUN (BEFORE REFACTORING - messy_task_manager.py)
+--------------------------------------------------------------------
+Command (PowerShell):
+  $env:TASK_MANAGER_TARGET="messy"; python -m unittest test_task_manager.py -v
+
+Output:
+test_add_task_success (test_task_manager.TestDailyTaskManager.test_add_task_success) ... ok
+test_add_task_uses_defaults_when_optional_args_omitted (test_task_manager.TestDailyTaskManager.test_add_task_uses_defaults_when_optional_args_omitted) ... ok
+test_complete_task_marks_task_done (test_task_manager.TestDailyTaskManager.test_complete_task_marks_task_done) ... ok
+test_delete_task_removes_task (test_task_manager.TestDailyTaskManager.test_delete_task_removes_task) ... ok
+test_get_daily_summary (test_task_manager.TestDailyTaskManager.test_get_daily_summary) ... ok
+test_list_tasks_filtered_by_priority (test_task_manager.TestDailyTaskManager.test_list_tasks_filtered_by_priority) ... ok
+test_update_task_priority (test_task_manager.TestDailyTaskManager.test_update_task_priority) ... ok
+test_wrong_input_empty_or_invalid_title_raises_error (test_task_manager.TestDailyTaskManager.test_wrong_input_empty_or_invalid_title_raises_error) ... ok
+test_wrong_input_invalid_or_missing_task_id_raises_error (test_task_manager.TestDailyTaskManager.test_wrong_input_invalid_or_missing_task_id_raises_error) ... ok
+test_wrong_input_invalid_priority_raises_error (test_task_manager.TestDailyTaskManager.test_wrong_input_invalid_priority_raises_error) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+
+2. FINAL TEST RUN (AFTER REFACTORING - task_manager.py)
+--------------------------------------------------------------------
+Command (PowerShell):
+  python -m unittest test_task_manager.py -v
+
+Output:
+test_add_task_success (test_task_manager.TestDailyTaskManager.test_add_task_success) ... ok
+test_add_task_uses_defaults_when_optional_args_omitted (test_task_manager.TestDailyTaskManager.test_add_task_uses_defaults_when_optional_args_omitted) ... ok
+test_complete_task_marks_task_done (test_task_manager.TestDailyTaskManager.test_complete_task_marks_task_done) ... ok
+test_delete_task_removes_task (test_task_manager.TestDailyTaskManager.test_delete_task_removes_task) ... ok
+test_get_daily_summary (test_task_manager.TestDailyTaskManager.test_get_daily_summary) ... ok
+test_list_tasks_filtered_by_priority (test_task_manager.TestDailyTaskManager.test_list_tasks_filtered_by_priority) ... ok
+test_update_task_priority (test_task_manager.TestDailyTaskManager.test_update_task_priority) ... ok
+test_wrong_input_empty_or_invalid_title_raises_error (test_task_manager.TestDailyTaskManager.test_wrong_input_empty_or_invalid_title_raises_error) ... ok
+test_wrong_input_invalid_or_missing_task_id_raises_error (test_task_manager.TestDailyTaskManager.test_wrong_input_invalid_or_missing_task_id_raises_error) ... ok
+test_wrong_input_invalid_priority_raises_error (test_task_manager.TestDailyTaskManager.test_wrong_input_invalid_priority_raises_error) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+
+3. SUMMARY
+--------------------------------------------------------------------
+- Baseline tests passed: 10 / 10
+- Refactored tests passed: 10 / 10
+- Behavior preserved across all valid and wrong-input scenarios.
