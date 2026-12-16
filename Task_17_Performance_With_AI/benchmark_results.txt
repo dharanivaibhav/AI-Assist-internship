@@ -1,0 +1,25 @@
+====================================================================
+TASK 17: BENCHMARK & UNIT TEST RESULTS
+====================================================================
+
+1. BENCHMARK RUN (python -B benchmark.py)
+--------------------------------------------------------------------
+Dataset: 6000 tasks, 2500 target IDs
+Baseline average time (3 runs):   1.606758 s
+Optimized average time (10 runs): 0.004414 s
+Speedup factor:                   364.03x faster (99.73% time reduction)
+Matched unique tasks:             2900
+Tag counts:                       {'python': 725, 'git': 725, 'security': 725, 'api': 725}
+Equivalence check:                PASS (slow_result == fast_result)
+
+2. AUTOMATED UNIT TESTS (python -B -m unittest test_performance.py -v)
+--------------------------------------------------------------------
+test_optimized_version_is_measurably_faster (test_performance.TestPerformanceOptimization.test_optimized_version_is_measurably_faster) ... ok
+test_outputs_match_on_empty_and_no_match_cases (test_performance.TestPerformanceOptimization.test_outputs_match_on_empty_and_no_match_cases) ... ok
+test_outputs_match_on_standard_sample_data (test_performance.TestPerformanceOptimization.test_outputs_match_on_standard_sample_data) ... ok
+test_outputs_match_with_duplicate_task_and_target_ids (test_performance.TestPerformanceOptimization.test_outputs_match_with_duplicate_task_and_target_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.318s
+
+OK

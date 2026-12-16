@@ -1,0 +1,50 @@
+====================================================================
+TASK 16: CONVERT CODE BETWEEN LANGUAGES - TEST RESULTS
+====================================================================
+
+1. PYTHON UNIT TESTS (python -B -m unittest test_python.py -v)
+--------------------------------------------------------------------
+test_add_and_format_tasks (test_python.TestPythonTaskManager.test_add_and_format_tasks) ... ok
+test_complete_and_delete_task (test_python.TestPythonTaskManager.test_complete_and_delete_task) ... ok
+test_empty_or_non_string_task_name_raises_error (test_python.TestPythonTaskManager.test_empty_or_non_string_task_name_raises_error) ... ok
+test_invalid_numeric_inputs_raise_error (test_python.TestPythonTaskManager.test_invalid_numeric_inputs_raise_error) ... ok
+test_sample_inputs_replay (test_python.TestPythonTaskManager.test_sample_inputs_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+
+2. JAVASCRIPT TESTS (node --test test_javascript.js)
+--------------------------------------------------------------------
+✔ addTask and formatTasks work with trimmed string input (6.0312ms)
+✔ addTask rejects empty or non-string task names (1.2458ms)
+✔ completeTask and deleteTask update state accurately (0.6459ms)
+✔ invalid numeric inputs throw TaskManagerError (1.1288ms)
+✔ runSession replays sample_inputs.txt identically to Python (5.9869ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.219
+
+3. IDENTICAL SAMPLE-INPUT CLI REPLAY COMPARISON
+--------------------------------------------------------------------
+Commands:
+  Get-Content sample_inputs.txt | python -B task_manager.py
+  Get-Content sample_inputs.txt | node task_manager.js
+
+Observed Result:
+  Both programs produced identical responses for all 18 input lines:
+  - Empty list view -> "No tasks available."
+  - Added 2 tasks (#1, #2)
+  - Empty title rejected -> "Error: Task name cannot be empty."
+  - Invalid choices ('abc', '9') handled safely
+  - Task #1 marked DONE
+  - Invalid task numbers ('abc', '99') rejected cleanly
+  - Task #2 deleted
+  - Remaining task #1 shown as [DONE]
+  - Exited cleanly on option 5
