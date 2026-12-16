@@ -1,0 +1,26 @@
+[
+  {
+    "roll_no": "23CS001",
+    "name": "Aarav Sharma",
+    "department": "CSE",
+    "cgpa": 8.6,
+    "arrears": 0,
+    "skills": "Python, SQL, Flask, Git",
+    "certifications": "Python PCAP, SQL Foundations",
+    "projects": "Student Task API",
+    "github_url": "https://github.com/example-student/aarav-projects",
+    "academic_verified": true
+  },
+  {
+    "roll_no": "23CS002",
+    "name": "Divya Menon",
+    "department": "IT",
+    "cgpa": 7.9,
+    "arrears": 0,
+    "skills": "Python, Java, HTML, CSS",
+    "certifications": "Java Developer Cert",
+    "projects": "Library Tracker",
+    "github_url": "https://github.com/example-student/divya-code",
+    "academic_verified": true
+  }
+]

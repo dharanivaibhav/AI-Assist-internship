@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Admin Fee Collection Report — School Fee Portal{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Office Admin Fee Collection Report</h1>
+    <p class="subtitle">Track pending fees, send same-day parent notices, and import/export desktop billing CSVs.</p>
+  </div>
+  <div class="actions-row">
+    <form action="{{ url_for('admin_send_reminders') }}" method="post">
+      <button type="submit" class="btn-primary">Send Same-Day Pending Reminders (Demo)</button>
+    </form>
+    <a href="{{ url_for('admin_export_csv') }}" class="btn-secondary">Export Report CSV</a>
+  </div>
+</header>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Records Tracked</span>
+    <strong class="kpi-value">{{ summary.total_students }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Paid Students</span>
+    <strong class="kpi-value">{{ summary.paid_count }} (₹{{ "%.2f"|format(summary.collected_inr) }})</strong>
+  </div>
+  <div class="kpi-card kpi-warn">
+    <span class="kpi-label">Pending / Late</span>
+    <strong class="kpi-value">{{ summary.pending_count }} ({{ summary.pending_pct }}%)</strong>
+    <small>Pending: ₹{{ "%.2f"|format(summary.pending_inr) }}</small>
+  </div>
+</section>
+
+<section class="grid-two">
+  <div class="card">
+    <h2>Add Student Fee Record (DPDP Consent Required)</h2>
+    <form action="{{ url_for('admin_add_student') }}" method="post" class="stack-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="admission_no">Admission No</label>
+          <input id="admission_no" name="admission_no" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="student_name">Student Name</label>
+          <input id="student_name" name="student_name" type="text" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="class_grade">Class / Section</label>
+          <input id="class_grade" name="class_grade" type="text" placeholder="Class 8A" required />
+        </div>
+        <div class="form-group">
+          <label for="term_name">Term</label>
+          <input id="term_name" name="term_name" type="text" value="Term 2" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="parent_name">Parent Name</label>
+          <input id="parent_name" name="parent_name" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="parent_contact">Parent Contact (Demo)</label>
+          <input id="parent_contact" name="parent_contact" type="text" placeholder="+91-90000-00199" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fee_amount_inr">Fee Amount (INR)</label>
+          <input id="fee_amount_inr" name="fee_amount_inr" type="number" step="0.01" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="due_date">Due Date</label>
+          <input id="due_date" name="due_date" type="date" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="parental_consent">
+          <input id="parental_consent" name="parental_consent" type="checkbox" required />
+          Verifiable Parental Consent Obtained (DPDP Act Data Minimisation)
+        </label>
+      </div>
+      <button type="submit" class="btn-primary">Save Student Record</button>
+    </form>
+  </div>
+
+  <div class="stack-col">
+    <div class="card">
+      <h2>Publish Parent Notice</h2>
+      <form action="{{ url_for('admin_publish_notice') }}" method="post" class="stack-form">
+        <div class="form-group">
+          <label for="notice_title">Notice Title</label>
+          <input id="notice_title" name="title" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="notice_message">Message</label>
+          <textarea id="notice_message" name="message" rows="2" required></textarea>
+        </div>
+        <button type="submit" class="btn-secondary">Publish Same-Day Notice</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Import Desktop Billing CSV</h2>
+      <p class="subtitle">Sample file: <code>data/sample_students.csv</code></p>
+      <form action="{{ url_for('admin_import_csv') }}" method="post" enctype="multipart/form-data" class="stack-form">
+        <input name="csv_file" type="file" accept=".csv" required />
+        <button type="submit" class="btn-secondary mt-1">Import CSV</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Pending Fee Report ({{ pending_list|length }})</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Admission No</th>
+          <th>Student</th>
+          <th>Class</th>
+          <th>Parent</th>
+          <th>Amount</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in pending_list %}
+        <tr>
+          <td>{{ item.admission_no }}</td>
+          <td>{{ item.student_name }}</td>
+          <td>{{ item.class_grade }}</td>
+          <td>{{ item.parent_name }} ({{ item.parent_contact }})</td>
+          <td>₹{{ "%.2f"|format(item.fee_amount_inr) }}</td>
+          <td>{{ item.due_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">All fees paid!</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Parent Notification Log (Simulated SMS / Basic-Phone Alerts)</h2>
+  <ul class="alert-log">
+    {% for n in notifications %}
+      <li><strong>[{{ n.channel }}]</strong> {{ n.sent_at }} &rarr; {{ n.parent_contact }}: <code>{{ n.message_text }}</code></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

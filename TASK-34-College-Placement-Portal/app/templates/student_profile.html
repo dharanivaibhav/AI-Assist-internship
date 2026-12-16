@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Student Profile Dashboard — College Placement Portal{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Student Profile Dashboard</h1>
+    <p class="subtitle">Students maintain their own skills, projects, and GitHub links; placement staff verify academic marks.</p>
+  </div>
+</header>
+
+<section class="grid-two">
+  <div class="card">
+    <h2>Register New Student</h2>
+    <form action="{{ url_for('register_student') }}" method="post" class="stack-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg_roll">Roll No</label>
+          <input id="reg_roll" name="roll_no" type="text" required placeholder="23CS201" />
+        </div>
+        <div class="form-group">
+          <label for="reg_name">Full Name</label>
+          <input id="reg_name" name="name" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="reg_dept">Department</label>
+          <input id="reg_dept" name="department" type="text" required placeholder="CSE" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg_cgpa">CGPA (0–10)</label>
+          <input id="reg_cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" required />
+        </div>
+        <div class="form-group">
+          <label for="reg_arrears">Active Arrears</label>
+          <input id="reg_arrears" name="arrears" type="number" min="0" value="0" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg_skills">Technical Skills (comma-separated)</label>
+        <input id="reg_skills" name="skills" type="text" placeholder="Python, SQL, Git" />
+      </div>
+      <div class="form-group">
+        <label for="reg_certs">Certifications</label>
+        <input id="reg_certs" name="certifications" type="text" placeholder="Python PCAP, SQL Foundations" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg_projects">Key Project</label>
+          <input id="reg_projects" name="projects" type="text" />
+        </div>
+        <div class="form-group">
+          <label for="reg_github">GitHub URL</label>
+          <input id="reg_github" name="github_url" type="url" placeholder="https://github.com/..." />
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Register Profile</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Update Selected Profile</h2>
+    {% if selected %}
+      <p>
+        <strong>{{ selected.roll_no }} &mdash; {{ selected.name }}</strong>
+        {% if selected.academic_verified %}
+          <span class="badge badge-ok">Academics Verified</span>
+        {% else %}
+          <span class="badge badge-warn">Pending Staff Verification</span>
+        {% endif %}
+      </p>
+      <form action="{{ url_for('update_student', student_id=selected.id) }}" method="post" class="stack-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="upd_name">Name</label>
+            <input id="upd_name" name="name" type="text" value="{{ selected.name }}" required />
+          </div>
+          <div class="form-group">
+            <label for="upd_dept">Department</label>
+            <input id="upd_dept" name="department" type="text" value="{{ selected.department }}" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="upd_cgpa">CGPA</label>
+            <input id="upd_cgpa" name="cgpa" type="number" step="0.01" min="0" max="10" value="{{ selected.cgpa }}" required />
+          </div>
+          <div class="form-group">
+            <label for="upd_arrears">Active Arrears</label>
+            <input id="upd_arrears" name="arrears" type="number" min="0" value="{{ selected.arrears }}" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="upd_skills">Skills</label>
+          <input id="upd_skills" name="skills" type="text" value="{{ selected.skills }}" />
+        </div>
+        <div class="form-group">
+          <label for="upd_certs">Certifications</label>
+          <input id="upd_certs" name="certifications" type="text" value="{{ selected.certifications }}" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="upd_projects">Projects</label>
+            <input id="upd_projects" name="projects" type="text" value="{{ selected.projects }}" />
+          </div>
+          <div class="form-group">
+            <label for="upd_github">GitHub URL</label>
+            <input id="upd_github" name="github_url" type="url" value="{{ selected.github_url }}" />
+          </div>
+        </div>
+        <button type="submit" class="btn-secondary">Save Profile Updates</button>
+      </form>
+    {% else %}
+      <p>No student selected.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>All Student Profiles ({{ students|length }})</h2>
+  <form action="{{ url_for('student_profile_dashboard') }}" method="get" class="filter-bar">
+    <input type="text" name="q" value="{{ search_query }}" placeholder="Search roll no, name, or skill..." aria-label="Search students" />
+    <button type="submit" class="btn-primary">Search</button>
+    <a href="{{ url_for('student_profile_dashboard') }}" class="btn-outline-dark">Reset</a>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Dept</th>
+          <th>CGPA</th>
+          <th>Arrears</th>
+          <th>Skills</th>
+          <th>Verification</th>
+          <th>Edit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.roll_no }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.department }}</td>
+          <td>{{ s.cgpa }}</td>
+          <td>{{ s.arrears }}</td>
+          <td>{{ s.skills }}</td>
+          <td>
+            {% if s.academic_verified %}
+              <span class="badge badge-ok">Verified</span>
+            {% else %}
+              <span class="badge badge-warn">Pending</span>
+            {% endif %}
+          </td>
+          <td><a class="btn-outline-dark" href="{{ url_for('student_profile_dashboard', student_id=s.id) }}">Select</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

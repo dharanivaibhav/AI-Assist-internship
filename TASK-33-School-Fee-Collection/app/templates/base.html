@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CBSE School Fee Collection Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-title">Vidya CBSE Fee Portal</span>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">Menu</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="School Fee Navigation">
+        <a href="{{ url_for('student_dashboard') }}" class="{% if active_page == 'student' %}active{% endif %}">
+          1. Student &amp; Parent Dashboard
+        </a>
+        <a href="{{ url_for('pay_selector') }}" class="{% if active_page == 'payment' %}active{% endif %}">
+          2. Fee Payment &amp; Receipt
+        </a>
+        <a href="{{ url_for('admin_dashboard') }}" class="{% if active_page == 'admin' %}active{% endif %}">
+          3. Admin Collection Report
+        </a>
+        <a href="{{ url_for('admin_export_csv') }}">Export Fee CSV</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

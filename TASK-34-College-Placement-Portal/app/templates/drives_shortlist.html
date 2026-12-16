@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Company Drives &amp; One-Click Shortlisting — College Placement Portal{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Company Drives &amp; One-Click Student Shortlisting</h1>
+    <p class="subtitle">Replace 12 manual spreadsheets with instant verified shortlisting (default: CGPA &ge; 7.0, 0 arrears, Python, SQL).</p>
+  </div>
+</header>
+
+<section class="grid-two">
+  <div class="card">
+    <h2>Register Company</h2>
+    <form action="{{ url_for('register_company') }}" method="post" class="stack-form">
+      <div class="form-group">
+        <label for="company_name">Company Name</label>
+        <input id="company_name" name="company_name" type="text" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="industry">Industry</label>
+          <input id="industry" name="industry" type="text" placeholder="Software" required />
+        </div>
+        <div class="form-group">
+          <label for="location">City</label>
+          <input id="location" name="location" type="text" placeholder="Bengaluru" required />
+        </div>
+      </div>
+      <button type="submit" class="btn-secondary">Add Company</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Create Placement Drive &amp; Shortlist</h2>
+    <form action="{{ url_for('create_drive') }}" method="post" class="stack-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="company_id">Company</label>
+          <select id="company_id" name="company_id" required>
+            {% for comp in companies %}
+              <option value="{{ comp.id }}">{{ comp.company_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="role_title">Job Role</label>
+          <input id="role_title" name="role_title" type="text" placeholder="Software Engineer Trainee" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="drive_date">Drive Date</label>
+          <input id="drive_date" name="drive_date" type="date" required />
+        </div>
+        <div class="form-group">
+          <label for="min_cgpa">Min CGPA</label>
+          <input id="min_cgpa" name="min_cgpa" type="number" step="0.1" value="7.0" min="0" max="10" required />
+        </div>
+        <div class="form-group">
+          <label for="max_arrears">Max Arrears</label>
+          <input id="max_arrears" name="max_arrears" type="number" value="0" min="0" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="required_skills">Required Skills (comma-separated)</label>
+        <input id="required_skills" name="required_skills" type="text" value="Python, SQL" />
+      </div>
+      <button type="submit" class="btn-primary">Create Drive &amp; Generate Shortlist</button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Select Active Placement Drive</h2>
+  <div class="quick-links">
+    {% for d in drives %}
+      <a class="btn-outline-dark {% if shortlist and shortlist.drive.id == d.id %}active-chip{% endif %}" href="{{ url_for('drives_shortlist', drive_id=d.id) }}">
+        {{ d.company_name }} &mdash; {{ d.role_title }} (CGPA &ge; {{ d.min_cgpa }}, {{ d.required_skills }})
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if shortlist %}
+<section class="card">
+  <h2>Eligible Shortlisted Students ({{ shortlist.eligible|length }})</h2>
+  <p class="subtitle">Criteria: Verified Academics &bull; CGPA &ge; {{ shortlist.drive.min_cgpa }} &bull; Arrears &le; {{ shortlist.drive.max_arrears }} &bull; Skills: {{ shortlist.drive.required_skills }}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Student</th>
+          <th>CGPA</th>
+          <th>Skills</th>
+          <th>Status</th>
+          <th>Drive Attendance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in shortlist.eligible %}
+        <tr>
+          <td>{{ s.roll_no }}</td>
+          <td>{{ s.name }} ({{ s.department }})</td>
+          <td>{{ s.cgpa }}</td>
+          <td>{{ s.skills }}</td>
+          <td><span class="badge badge-ok">{{ s.reason }}</span></td>
+          <td>
+            <form action="{{ url_for('toggle_attendance', drive_id=shortlist.drive.id, student_id=s.id) }}" method="post">
+              <input type="hidden" name="attended" value="{{ '0' if s.attended else '1' }}" />
+              <button type="submit" class="btn-secondary">
+                {{ "Present (Mark Absent)" if s.attended else "Mark Present" }}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No verified students meet all drive criteria.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Ineligible Students &amp; Clear Reasons ({{ shortlist.ineligible|length }})</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Student</th>
+          <th>CGPA / Arrears</th>
+          <th>Skills</th>
+          <th>Reason(s) Ineligible</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in shortlist.ineligible %}
+        <tr>
+          <td>{{ s.roll_no }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.cgpa }} / {{ s.arrears }} arrears</td>
+          <td>{{ s.skills }}</td>
+          <td><span class="badge badge-danger">{{ s.reasons|join(" • ") }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

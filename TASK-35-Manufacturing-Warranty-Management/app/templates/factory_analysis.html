@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Factory Failure Analysis &amp; Weekly Report — PumpCare Coimbatore{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Factory Failure Analysis &amp; Weekly Report</h1>
+    <p class="subtitle">Track field failure patterns by pump model, location, and month to support engineering root-cause reviews.</p>
+  </div>
+  <a class="btn-primary" href="{{ url_for('export_csv') }}">Export Weekly CSV Report</a>
+</header>
+
+<div class="disclaimer-banner">
+  <strong>Engineering &amp; Tooling Notice:</strong> This portal records and summarizes warranty claims only; it does <strong>not</strong> perform FEA/CFD or structural validation. Any casting or impeller housing redesign must be validated by qualified engineers and fit existing patterns and machining fixtures.
+</div>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Recorded Claims</span>
+    <strong class="kpi-value">{{ analytics.total_claims }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Logged Claim Cost</span>
+    <strong class="kpi-value">₹{{ "%.2f"|format(analytics.total_cost_inr) }}</strong>
+    <small>Client Annual Baseline: ₹6,00,000/yr (₹50,000/mo)</small>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Avg Field Life Before Failure</span>
+    <strong class="kpi-value">{{ analytics.avg_months_to_fail }} months</strong>
+  </div>
+</section>
+
+<section class="grid-three">
+  <div class="card">
+    <h2>Failures by Pump Model</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Claims</th></tr></thead>
+      <tbody>
+        {% for model, cnt in analytics.by_model %}
+          <tr><td>{{ model }}</td><td>{{ cnt }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Failures by Location</h2>
+    <table>
+      <thead><tr><th>Location</th><th>Claims</th></tr></thead>
+      <tbody>
+        {% for loc, cnt in analytics.by_location %}
+          <tr><td>{{ loc }}</td><td>{{ cnt }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Failures by Month</h2>
+    <table>
+      <thead><tr><th>Month</th><th>Claims</th></tr></thead>
+      <tbody>
+        {% for mo, cnt in analytics.by_month %}
+          <tr><td>{{ mo }}</td><td>{{ cnt }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Weekly Failure Report Summary</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Serial</th>
+          <th>Model</th>
+          <th>Location</th>
+          <th>Failure Date</th>
+          <th>Months in Field</th>
+          <th>Status</th>
+          <th>Cost (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in weekly_claims %}
+        <tr>
+          <td>{{ c.serial_number }}</td>
+          <td>{{ c.product_model }}</td>
+          <td>{{ c.location }}</td>
+          <td>{{ c.failure_date }}</td>
+          <td>{{ c.months_in_field }}</td>
+          <td>{{ c.status }}</td>
+          <td>₹{{ "%.2f"|format(c.estimated_cost_inr) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

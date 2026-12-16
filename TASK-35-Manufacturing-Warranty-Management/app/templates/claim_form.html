@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Dealer Warranty Claim Form — PumpCare Coimbatore{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Dealer Registration &amp; Warranty Claim Form</h1>
+    <p class="subtitle">Submit pump serial numbers, failure dates, descriptions, and damaged component photos promptly.</p>
+  </div>
+</header>
+
+<section class="grid-two">
+  <div class="card">
+    <h2>Submit Warranty Claim</h2>
+    <form action="{{ url_for('submit_claim') }}" method="post" enctype="multipart/form-data" class="stack-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="serial_number">Product Serial Number</label>
+          <input id="serial_number" name="serial_number" type="text" placeholder="CBE-PUMP-105" required />
+        </div>
+        <div class="form-group">
+          <label for="dealer_id">Dealer</label>
+          <select id="dealer_id" name="dealer_id" required>
+            {% for d in dealers %}
+              <option value="{{ d.id }}">{{ d.dealer_code }} &mdash; {{ d.dealer_name }} ({{ d.city }})</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="customer_name">Farm / Customer Name</label>
+          <input id="customer_name" name="customer_name" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="product_model">Product Model</label>
+          <select id="product_model" name="product_model" required>
+            {% for m in models %}
+              <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="location">Failure Location</label>
+          <input id="location" name="location" type="text" placeholder="Pollachi" required />
+        </div>
+        <div class="form-group">
+          <label for="estimated_cost_inr">Estimated Claim Cost (INR)</label>
+          <input id="estimated_cost_inr" name="estimated_cost_inr" type="number" step="0.01" min="1" value="15000" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="purchase_date">Purchase Date</label>
+          <input id="purchase_date" name="purchase_date" type="date" required />
+        </div>
+        <div class="form-group">
+          <label for="failure_date">Failure Date</label>
+          <input id="failure_date" name="failure_date" type="date" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="failure_description">Failure Description</label>
+        <textarea id="failure_description" name="failure_description" rows="2" placeholder="Describe crack location or pump symptom" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="damage_photo">Damaged Component Photo (Optional: PNG/JPG/WEBP)</label>
+        <input id="damage_photo" name="damage_photo" type="file" accept=".png,.jpg,.jpeg,.webp" />
+      </div>
+      <button type="submit" class="btn-primary">Submit Warranty Claim</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Register New Dealer</h2>
+    <form action="{{ url_for('register_dealer') }}" method="post" class="stack-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dealer_code">Dealer Code</label>
+          <input id="dealer_code" name="dealer_code" type="text" placeholder="CBE-D04" required />
+        </div>
+        <div class="form-group">
+          <label for="dealer_name">Dealer Name</label>
+          <input id="dealer_name" name="dealer_name" type="text" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City</label>
+          <input id="city" name="city" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="contact_phone">Contact Phone (Demo)</label>
+          <input id="contact_phone" name="contact_phone" type="text" placeholder="+91-90000-00304" required />
+        </div>
+      </div>
+      <button type="submit" class="btn-secondary">Register Dealer</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

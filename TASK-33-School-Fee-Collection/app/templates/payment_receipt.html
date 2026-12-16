@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Fee Payment &amp; Printable Receipt — School Fee Portal{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Fee Payment &amp; Instant Receipt</h1>
+    <p class="subtitle">Safe UPI payment-link demonstration only. No real money or card/bank details are processed.</p>
+  </div>
+</header>
+
+{% if fee %}
+<section class="card">
+  <h2>Student Fee Summary: {{ fee.student_name }} ({{ fee.admission_no }})</h2>
+  <p><strong>Class:</strong> {{ fee.class_grade }} | <strong>Term:</strong> {{ fee.term_name }} | <strong>Amount:</strong> ₹{{ "%.2f"|format(fee.fee_amount_inr) }}</p>
+  <p><strong>Parent:</strong> {{ fee.parent_name }} ({{ fee.parent_contact }}) | <strong>DPDP Consent:</strong> {{ "Recorded" if fee.parental_consent else "Missing" }}</p>
+  <p>
+    <strong>Status:</strong>
+    <span class="badge {% if fee.status == 'Paid' %}badge-ok{% else %}badge-warn{% endif %}">{{ fee.status }}</span>
+  </p>
+
+  {% if fee.status != 'Paid' %}
+    <div class="upi-box">
+      <h3>Simulated UPI Payment Link (Demo Only)</h3>
+      <p>Copy or inspect this standard UPI URI format used on basic or smartphone UPI apps:</p>
+      <code class="upi-uri">{{ fee.upi_demo_link }}</code>
+      <form action="{{ url_for('simulate_payment', fee_id=fee.id) }}" method="post" class="mt-1">
+        <button type="submit" class="btn-primary">Simulate Successful UPI Payment &amp; Generate Receipt</button>
+      </form>
+    </div>
+  {% else %}
+    <div class="receipt-box" id="printable-receipt">
+      <h3>Official Demo Fee Receipt</h3>
+      <p><strong>Receipt Number:</strong> {{ fee.receipt_no }}</p>
+      <p><strong>Student:</strong> {{ fee.student_name }} ({{ fee.admission_no }}, {{ fee.class_grade }})</p>
+      <p><strong>Term &amp; Amount Paid:</strong> {{ fee.term_name }} &mdash; ₹{{ "%.2f"|format(fee.fee_amount_inr) }}</p>
+      <p><strong>Payment Mode:</strong> Simulated UPI Demo</p>
+      <p><strong>Paid At:</strong> {{ fee.paid_at }}</p>
+      <button type="button" onclick="window.print()" class="btn-secondary no-print">Print / Save Receipt</button>
+    </div>
+  {% endif %}
+</section>
+{% else %}
+<section class="card"><p>No student fee records available.</p></section>
+{% endif %}
+
+<section class="card no-print">
+  <h2>Switch Student Record</h2>
+  <div class="quick-links">
+    {% for item in all_fees %}
+      <a class="btn-outline-dark" href="{{ url_for('pay_screen', fee_id=item.id) }}">
+        {{ item.admission_no }} - {{ item.student_name }} ({{ item.status }})
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

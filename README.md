@@ -1,4 +1,4 @@
-# AI-Assisted Development Tools: Comparative Internship Study
+﻿# AI-Assisted Development Tools: Comparative Internship Study
 
 [![Verification Date](https://img.shields.io/badge/Verified-December%207%2C%202026-blue.svg)](#official-documentation)
 [![Tools Compared](https://img.shields.io/badge/Tools%20Compared-5-green.svg)](#detailed-comparison-table)
@@ -388,3 +388,13 @@ All links below point to official vendor pages verified as of **December 7, 2026
 ---
 
 *Prepared for the `ai-assisted-dev-internship` repository. Verification date: December 7, 2026.*
+
+---
+
+## Level 3 – Advanced AI-Assisted Software Development
+
+- [TASK-31: 2026 Industry Check – What Companies Want in AI-Assisted Software Development](./TASK-31-Industry-Check-2026/README.md)
+- [TASK-32: Pharmacy Expiry Management System](./TASK-32-Pharmacy-Expiry-Management/README.md)
+- [TASK-33: School Fee Collection Portal](./TASK-33-School-Fee-Collection/README.md)
+- [TASK-34: College Placement Management Portal](./TASK-34-College-Placement-Portal/README.md)
+- [TASK-35: Manufacturing Warranty Claim Management](./TASK-35-Manufacturing-Warranty-Management/README.md)

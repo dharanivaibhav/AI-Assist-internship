@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Overall Dashboard — MedTrack Pharmacy{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>5-Store Pharmacy Expiry &amp; Cold-Chain Dashboard</h1>
+    <p class="subtitle">Monitor near-expiry value, low-stock items, and 2–8°C refrigerator safety across 5 branches.</p>
+  </div>
+  <form action="{{ url_for('trigger_mock_whatsapp') }}" method="post">
+    <button type="submit" class="btn-primary">Send Mock WhatsApp Digest</button>
+  </form>
+</header>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Active Batches</span>
+    <strong class="kpi-value">{{ summary.total_batches }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Total Stock Value</span>
+    <strong class="kpi-value">₹{{ "%.2f"|format(summary.total_value_inr) }}</strong>
+  </div>
+  <div class="kpi-card kpi-warn">
+    <span class="kpi-label">Near Expiry / Expired</span>
+    <strong class="kpi-value">{{ summary.near_expiry_count + summary.expired_count }} batches</strong>
+    <small>Value at risk: ₹{{ "%.2f"|format(summary.at_risk_value_inr) }}</small>
+  </div>
+  <div class="kpi-card kpi-danger">
+    <span class="kpi-label">Low Stock &amp; Temp Alerts</span>
+    <strong class="kpi-value">{{ summary.low_stock_count }} low / {{ summary.temp_alert_count }} temp</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Store-by-Store Weekly Summary</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Store Name</th>
+          <th>Batches</th>
+          <th>Near Expiry / Expired</th>
+          <th>Low Stock</th>
+          <th>Inventory Value (INR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in summary.store_breakdown %}
+        <tr>
+          <td>{{ row.store_name }}</td>
+          <td>{{ row.batches }}</td>
+          <td>{{ row.near_or_expired }}</td>
+          <td>{{ row.low_stock }}</td>
+          <td>₹{{ "%.2f"|format(row.value_inr) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Priority Action Items (Near Expiry, Expired &amp; Low Stock)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Store</th>
+          <th>Medicine</th>
+          <th>Batch</th>
+          <th>Qty</th>
+          <th>Expiry Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in at_risk_items %}
+        <tr>
+          <td>{{ item.store_name }}</td>
+          <td>{{ item.medicine_name }} {% if item.cold_chain %}<span class="badge badge-info">2-8°C</span>{% endif %}</td>
+          <td>{{ item.batch_no }}</td>
+          <td>{{ item.quantity }} {% if item.low_stock %}<span class="badge badge-warn">LOW</span>{% endif %}</td>
+          <td>{{ item.expiry_date }}</td>
+          <td>
+            <span class="badge {% if item.expiry_status == 'Expired' %}badge-danger{% elif item.expiry_status == 'Near Expiry' %}badge-warn{% else %}badge-ok{% endif %}">
+              {{ item.expiry_status }}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Mock WhatsApp Alert Log (Simulated Demo Only)</h2>
+  <p class="subtitle">Demonstrates alert formatting; real messages are not sent over WhatsApp.</p>
+  <ul class="alert-log">
+    {% for alert in alerts %}
+      <li><strong>[{{ alert.category }}]</strong> {{ alert.created_at }} &rarr; {{ alert.recipient }}: <code>{{ alert.message_text }}</code></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

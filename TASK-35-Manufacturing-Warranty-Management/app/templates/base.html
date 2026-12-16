@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Pump Warranty &amp; Failure Analysis Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-title">PumpCare Coimbatore</span>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">Menu</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Warranty System Navigation">
+        <a href="{{ url_for('dealer_claim_form') }}" class="{% if active_page == 'submit' %}active{% endif %}">
+          1. Dealer Claim Form
+        </a>
+        <a href="{{ url_for('claims_tracking') }}" class="{% if active_page == 'claims' %}active{% endif %}">
+          2. Claim Tracking
+        </a>
+        <a href="{{ url_for('factory_analysis') }}" class="{% if active_page == 'factory' %}active{% endif %}">
+          3. Factory Failure Analysis
+        </a>
+        <a href="{{ url_for('export_csv') }}">Export Weekly CSV</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

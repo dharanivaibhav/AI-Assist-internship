@@ -1,0 +1,6 @@
+store_name,medicine_name,batch_no,quantity,reorder_level,unit_price_inr,expiry_date,cold_chain
+Store 1 - RS Puram,Amoxicillin 500mg,AMX-104,45,20,18.0,2026-12-28,0
+Store 2 - Gandhipuram,Insulin Glargine Pen,INS-209,12,15,620.0,2027-01-05,1
+Store 3 - Peelamedu,Paracetamol 650mg,PCM-311,140,30,4.5,2027-06-15,0
+Store 4 - Saibaba Colony,Hep-B Vaccine Vial,VAC-402,8,10,410.0,2026-12-10,1
+Store 5 - Singanallur,Azithromycin 250mg,AZM-518,18,20,24.0,2027-01-02,0

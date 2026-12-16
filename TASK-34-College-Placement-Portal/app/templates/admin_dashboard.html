@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Placement Admin Dashboard — College Placement Portal{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Placement Admin Dashboard</h1>
+    <p class="subtitle">Verify student academic records and monitor placement drive readiness across departments.</p>
+  </div>
+</header>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Registered Students</span>
+    <strong class="kpi-value">{{ stats.total_students }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Verified Profiles</span>
+    <strong class="kpi-value">{{ stats.verified_students }} verified / {{ stats.pending_verification }} pending</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Companies &amp; Drives</span>
+    <strong class="kpi-value">{{ stats.total_companies }} companies / {{ stats.total_drives }} drives</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Shortlisted &amp; Attended</span>
+    <strong class="kpi-value">{{ stats.default_eligible_count }} eligible / {{ stats.attendance_present_count }} present</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Staff Academic Record Verification Queue</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Student</th>
+          <th>Dept</th>
+          <th>CGPA</th>
+          <th>Arrears</th>
+          <th>Verification Status</th>
+          <th>Staff Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.roll_no }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.department }}</td>
+          <td>{{ s.cgpa }}</td>
+          <td>{{ s.arrears }}</td>
+          <td>
+            {% if s.academic_verified %}
+              <span class="badge badge-ok">Verified</span>
+            {% else %}
+              <span class="badge badge-warn">Pending Staff Verification</span>
+            {% endif %}
+          </td>
+          <td>
+            <form action="{{ url_for('verify_student', student_id=s.id) }}" method="post">
+              <input type="hidden" name="verified" value="{{ '0' if s.academic_verified else '1' }}" />
+              <button type="submit" class="btn-secondary">
+                {{ "Revoke Verification" if s.academic_verified else "Verify Academic Record" }}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

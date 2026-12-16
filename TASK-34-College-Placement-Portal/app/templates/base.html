@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}College Placement Management Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-title">CampusPlace 900</span>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">Menu</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Placement Portal Navigation">
+        <a href="{{ url_for('student_profile_dashboard') }}" class="{% if active_page == 'student' %}active{% endif %}">
+          1. Student Profiles
+        </a>
+        <a href="{{ url_for('drives_shortlist') }}" class="{% if active_page == 'drives' %}active{% endif %}">
+          2. Drives &amp; Shortlisting
+        </a>
+        <a href="{{ url_for('admin_dashboard') }}" class="{% if active_page == 'admin' %}active{% endif %}">
+          3. Placement Admin
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

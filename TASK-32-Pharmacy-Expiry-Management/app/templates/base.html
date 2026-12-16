@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Pharmacy Expiry &amp; Cold-Chain Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-title">MedTrack 5-Store</span>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">Menu</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Pharmacy Dashboard Navigation">
+        <a href="{{ url_for('dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">
+          1. Overall Dashboard
+        </a>
+        <a href="{{ url_for('inventory') }}" class="{% if active_page == 'inventory' %}active{% endif %}">
+          2. Inventory &amp; Expiry
+        </a>
+        <a href="{{ url_for('operations') }}" class="{% if active_page == 'operations' %}active{% endif %}">
+          3. Transfers &amp; Fridge Temps
+        </a>
+        <a href="{{ url_for('export_csv') }}">Download Weekly CSV</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

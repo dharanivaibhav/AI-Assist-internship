@@ -1,0 +1,4 @@
+admission_no,student_name,class_grade,parent_name,parent_contact,parental_consent,term_name,fee_amount_inr,due_date,status
+CBSE-1004,Diya Krishnan,Class 8A,Karthik Krishnan,+91-90000-00104,1,Term 2,12500,2026-12-20,Pending
+CBSE-1005,Arjun Menon,Class 6B,Lakshmi Menon,+91-90000-00105,1,Term 2,11000,2026-12-20,Paid
+CBSE-1006,Neha Verma,Class 10A,Sanjay Verma,+91-90000-00106,1,Term 2,14000,2026-12-10,Pending

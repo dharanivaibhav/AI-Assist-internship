@@ -1,0 +1,4 @@
+serial_number,dealer_code,customer_name,product_model,location,purchase_date,failure_date,failure_description,status,estimated_cost_inr
+PUMP-2026-101,CBE-D01,Kaveri Farms,AgriFlow 5HP,Pollachi,2026-01-15,2026-10-18,Impeller housing hairline crack near flange,Under Review,12500
+PUMP-2026-102,CBE-D02,Senthil Agro,AgriFlow 5HP,Erode,2026-02-05,2026-11-10,Casing crack after 9 months borewell run,Submitted,14000
+PUMP-2026-103,CBE-D01,Murugan Estates,DeepLift 7.5HP,Coimbatore,2026-01-20,2026-11-22,Bearing housing fracture under high load,Approved,18500

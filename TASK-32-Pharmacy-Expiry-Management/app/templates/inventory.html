@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Inventory &amp; Expiry Board — MedTrack Pharmacy{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Medicine Inventory &amp; Expiry Board</h1>
+    <p class="subtitle">Track batches across all 5 stores, import billing CSVs, or export weekly reports.</p>
+  </div>
+  <a class="btn-secondary" href="{{ url_for('export_csv') }}">Export CSV Report</a>
+</header>
+
+<section class="grid-two">
+  <div class="card">
+    <h2>Add Medicine Batch</h2>
+    <form action="{{ url_for('add_inventory') }}" method="post" class="stack-form">
+      <div class="form-group">
+        <label for="store_name">Pharmacy Store</label>
+        <select id="store_name" name="store_name" required>
+          {% for store in stores %}
+            <option value="{{ store }}">{{ store }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="medicine_name">Medicine Name</label>
+          <input id="medicine_name" name="medicine_name" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="batch_no">Batch Number</label>
+          <input id="batch_no" name="batch_no" type="text" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="reorder_level">Reorder Level</label>
+          <input id="reorder_level" name="reorder_level" type="number" min="0" value="15" required />
+        </div>
+        <div class="form-group">
+          <label for="unit_price_inr">Unit Price (INR)</label>
+          <input id="unit_price_inr" name="unit_price_inr" type="number" step="0.01" min="0.1" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiry_date">Expiry Date</label>
+          <input id="expiry_date" name="expiry_date" type="date" required />
+        </div>
+        <div class="form-group checkbox-wrap">
+          <label for="cold_chain">
+            <input id="cold_chain" name="cold_chain" type="checkbox" /> Requires 2–8°C Fridge
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Add Batch</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Import Billing Software CSV</h2>
+    <p class="subtitle">Upload CSV exports (`store_name, medicine_name, batch_no, quantity, reorder_level, unit_price_inr, expiry_date, cold_chain`). Sample file: <code>data/sample_inventory.csv</code>.</p>
+    <form action="{{ url_for('import_csv') }}" method="post" enctype="multipart/form-data" class="stack-form">
+      <div class="form-group">
+        <label for="csv_file">Select CSV File</label>
+        <input id="csv_file" name="csv_file" type="file" accept=".csv" required />
+      </div>
+      <button type="submit" class="btn-secondary">Upload &amp; Import CSV</button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Search &amp; Filter Batches ({{ items|length }})</h2>
+  <form action="{{ url_for('inventory') }}" method="get" class="filter-bar">
+    <input type="text" name="q" value="{{ search_query }}" placeholder="Search medicine or batch..." aria-label="Search medicine or batch" />
+    <select name="store" aria-label="Filter by store">
+      <option value="all" {% if store_filter == 'all' %}selected{% endif %}>All 5 Stores</option>
+      {% for store in stores %}
+        <option value="{{ store }}" {% if store_filter == store %}selected{% endif %}>{{ store }}</option>
+      {% endfor %}
+    </select>
+    <select name="status" aria-label="Filter by alert status">
+      <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Statuses</option>
+      <option value="expired" {% if status_filter == 'expired' %}selected{% endif %}>Expired</option>
+      <option value="near_expiry" {% if status_filter == 'near_expiry' %}selected{% endif %}>Near Expiry (&le;30d)</option>
+      <option value="low_stock" {% if status_filter == 'low_stock' %}selected{% endif %}>Low Stock</option>
+    </select>
+    <button type="submit" class="btn-primary">Filter</button>
+    <a href="{{ url_for('inventory') }}" class="btn-outline-dark">Reset</a>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Store</th>
+          <th>Medicine</th>
+          <th>Batch</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Expiry</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.store_name }}</td>
+          <td>{{ item.medicine_name }} {% if item.cold_chain %}<span class="badge badge-info">2-8°C</span>{% endif %}</td>
+          <td>{{ item.batch_no }}</td>
+          <td>{{ item.quantity }} {% if item.low_stock %}<span class="badge badge-warn">LOW</span>{% endif %}</td>
+          <td>₹{{ "%.2f"|format(item.unit_price_inr) }}</td>
+          <td>{{ item.expiry_date }}</td>
+          <td>
+            <span class="badge {% if item.expiry_status == 'Expired' %}badge-danger{% elif item.expiry_status == 'Near Expiry' %}badge-warn{% else %}badge-ok{% endif %}">
+              {{ item.expiry_status }}
+            </span>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No batches match your filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Claim Tracking Dashboard — PumpCare Coimbatore{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>Warranty Claim Tracking Dashboard</h1>
+    <p class="subtitle">Track reported pump failures, inspect uploaded damage photos, and update claim status.</p>
+  </div>
+</header>
+
+<section class="card">
+  <h2>Submitted Claims ({{ claims|length }})</h2>
+  <form action="{{ url_for('claims_tracking') }}" method="get" class="filter-bar">
+    <input type="text" name="q" value="{{ search_query }}" placeholder="Search serial no, model, location, or customer..." aria-label="Search claims" />
+    <select name="status" aria-label="Filter by status">
+      <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All Statuses</option>
+      {% for st in statuses %}
+        <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn-primary">Filter</button>
+    <a href="{{ url_for('claims_tracking') }}" class="btn-outline-dark">Reset</a>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Serial No</th>
+          <th>Model</th>
+          <th>Dealer / Customer</th>
+          <th>Location</th>
+          <th>Field Life</th>
+          <th>Description &amp; Photo</th>
+          <th>Status</th>
+          <th>Update Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in claims %}
+        <tr>
+          <td>{{ c.serial_number }}</td>
+          <td>{{ c.product_model }}</td>
+          <td>{{ c.dealer_code }} / {{ c.customer_name }}</td>
+          <td>{{ c.location }}</td>
+          <td>{{ c.months_in_field }} mos</td>
+          <td>
+            {{ c.failure_description }}
+            {% if c.photo_filename %}
+              <br /><a href="{{ url_for('uploaded_photo', filename=c.photo_filename) }}" target="_blank">View Photo</a>
+            {% endif %}
+          </td>
+          <td><span class="badge badge-info">{{ c.status }}</span></td>
+          <td>
+            <form action="{{ url_for('update_status', claim_id=c.id) }}" method="post" class="inline-status">
+              <select name="status" aria-label="Claim status">
+                {% for st in statuses %}
+                  <option value="{{ st }}" {% if c.status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn-secondary">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No claims match your filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
