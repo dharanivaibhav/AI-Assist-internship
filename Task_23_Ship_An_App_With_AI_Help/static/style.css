@@ -1,0 +1,236 @@
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --nav-bg: #0f172a;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0369a1;
+  --primary-hover: #075985;
+  --danger: #b91c1c;
+  --border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  width: min(100% - 2rem, 880px);
+  margin-inline: auto;
+}
+
+.navbar {
+  background: var(--nav-bg);
+  color: #ffffff;
+  padding: 0.9rem 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.nav-user {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.main-content {
+  padding: 1.75rem 0 3rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.auth-card {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.stack-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.stack-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.stack-form input[type="text"],
+.stack-form input[type="password"],
+.stack-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.stack-form small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.actions-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-outline,
+.btn-outline-dark {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #94a3b8;
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #64748b;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.flash-list {
+  margin-bottom: 1rem;
+}
+
+.flash {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.flash-success {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.flash-error {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.task-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.task-done h3 {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-info h3 {
+  margin: 0 0 0.25rem;
+}
+
+.task-info p {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  color: var(--muted);
+}

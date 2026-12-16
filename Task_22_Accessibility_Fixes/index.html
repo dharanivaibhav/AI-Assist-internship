@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Learning Hub — Accessible Web Page</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main-content">Campus Learning Hub</a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#workshops">Workshops</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#register">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Accessible Student Workshop Portal</h1>
+      <p>
+        Explore beginner-friendly Python, Web Accessibility, and Testing workshops
+        designed with semantic HTML5, keyboard navigation, and WCAG AA contrast.
+      </p>
+      <a class="cta-link" href="#register">Join a Workshop</a>
+    </section>
+
+    <section id="workshops" class="section-block" aria-labelledby="workshops-heading">
+      <h2 id="workshops-heading">Featured Workshops</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230f172a'/%3E%3Ccircle cx='110' cy='90' r='44' fill='%2338bdf8'/%3E%3Crect x='180' y='62' width='150' height='18' rx='6' fill='%23ffffff'/%3E%3Crect x='180' y='96' width='110' height='14' rx='6' fill='%23cbd5e1'/%3E%3C/svg%3E"
+            alt="Illustration of Python Fundamentals workshop banner with geometric circle and text lines"
+            width="400"
+            height="180"
+          />
+          <div class="card-body">
+            <h3>Python &amp; APIs Basics</h3>
+            <p>Learn clean functions, HTTP requests, and automated pytest workflows.</p>
+            <button type="button" class="secondary-btn select-topic-btn" data-topic="Python & APIs Basics">
+              Select Python Workshop
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%231e293b'/%3E%3Crect x='55' y='45' width='90' height='90' rx='14' fill='%2310b981'/%3E%3Crect x='175' y='62' width='160' height='18' rx='6' fill='%23ffffff'/%3E%3Crect x='175' y='96' width='125' height='14' rx='6' fill='%23cbd5e1'/%3E%3C/svg%3E"
+            alt="Illustration of Web Accessibility workshop banner showing layout block and headings"
+            width="400"
+            height="180"
+          />
+          <div class="card-body">
+            <h3>Web Accessibility (WCAG)</h3>
+            <p>Practice semantic landmarks, keyboard focus indicators, and contrast checks.</p>
+            <button type="button" class="secondary-btn select-topic-btn" data-topic="Web Accessibility (WCAG)">
+              Select Accessibility Workshop
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resources" class="section-block" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Accessibility Improvements Applied</h2>
+      <ul class="checklist">
+        <li>Semantic <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> landmarks.</li>
+        <li>Sequential heading structure (<code>h1</code> &rarr; <code>h2</code> &rarr; <code>h3</code>).</li>
+        <li>Explicit <code>&lt;label for="..."&gt;</code> associations and visible <code>:focus-visible</code> rings.</li>
+        <li>Real <code>&lt;button&gt;</code> controls instead of clickable <code>&lt;div&gt;</code> elements.</li>
+      </ul>
+    </section>
+
+    <section id="register" class="section-block form-section" aria-labelledby="register-heading">
+      <h2 id="register-heading">Workshop Registration Form</h2>
+      <form id="registration-form" novalidate>
+        <div class="form-group">
+          <label for="student-name">Full Name</label>
+          <input
+            id="student-name"
+            name="student_name"
+            type="text"
+            autocomplete="name"
+            aria-describedby="name-help"
+            required
+          />
+          <small id="name-help" class="help-text">Enter your preferred display name.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="student-email">Email Address</label>
+          <input
+            id="student-email"
+            name="student_email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="email-help"
+            required
+          />
+          <small id="email-help" class="help-text">Use a sample or student email format (e.g., learner@example.edu).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="workshop-topic">Preferred Workshop</label>
+          <select id="workshop-topic" name="workshop_topic">
+            <option value="Python & APIs Basics">Python &amp; APIs Basics</option>
+            <option value="Web Accessibility (WCAG)">Web Accessibility (WCAG)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary-btn">Register for Workshop</button>
+      </form>
+
+      <p id="form-status" class="form-status hidden" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Campus Learning Hub &mdash; Task 22 Accessible Web Page Demo.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

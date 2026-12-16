@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Student Task Manager{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ username }}'s Study Tasks</h1>
+  <form action="{{ url_for('add_task') }}" method="post" class="stack-form">
+    <div class="form-group">
+      <label for="title">Task Title</label>
+      <input id="title" name="title" type="text" placeholder="e.g., Complete Python Unit Tests" maxlength="120" required />
+    </div>
+    <div class="form-group">
+      <label for="description">Description (Optional)</label>
+      <textarea id="description" name="description" rows="2" maxlength="500" placeholder="Notes or deadline"></textarea>
+    </div>
+    <button type="submit" class="btn-primary">Add Task</button>
+  </form>
+</section>
+
+<section class="card tasks-section">
+  <h2>Your Tasks ({{ tasks|length }})</h2>
+  {% if tasks %}
+    <ul class="task-list">
+      {% for task in tasks %}
+        <li class="task-item {% if task.completed %}task-done{% endif %}">
+          <div class="task-info">
+            <h3>{{ task.title }}</h3>
+            {% if task.description %}
+              <p>{{ task.description }}</p>
+            {% endif %}
+            <small>Created: {{ task.created_at }} &bull; Status: {{ "Completed" if task.completed else "Pending" }}</small>
+          </div>
+          <div class="task-actions">
+            <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="post" class="inline-form">
+              <button type="submit" class="btn-secondary">
+                {{ "Mark Pending" if task.completed else "Mark Complete" }}
+              </button>
+            </form>
+            <a class="btn-outline-dark" href="{{ url_for('edit_task', task_id=task.id) }}">Edit</a>
+            <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post" class="inline-form delete-task-form">
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No tasks yet. Add your first study task above!</p>
+  {% endif %}
+</section>
+{% endblock %}

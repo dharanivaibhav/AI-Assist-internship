@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Information App (Open-Meteo)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <section class="weather-card" aria-labelledby="app-title">
+      <header class="card-header">
+        <h1 id="app-title">Weather Information App</h1>
+        <p class="subtitle">Powered by Open-Meteo Public Geocoding &amp; Weather APIs (No API Key Required)</p>
+      </header>
+
+      <form id="weather-form" class="search-form" novalidate>
+        <label for="city-input" class="sr-only">City name</label>
+        <input
+          id="city-input"
+          name="city"
+          type="text"
+          placeholder="Enter city name (e.g., London, Chennai, Tokyo)"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn">Get Weather</button>
+      </form>
+
+      <p id="loading-message" class="status-message hidden" role="status">
+        Loading weather information...
+      </p>
+
+      <p id="error-message" class="error-message hidden" role="alert"></p>
+
+      <section id="weather-result" class="weather-result hidden" aria-live="polite">
+        <h2 id="result-city"></h2>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">Temperature</span>
+            <span id="result-temp" class="metric-value">--</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Condition</span>
+            <span id="result-condition" class="metric-value">--</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Wind Speed</span>
+            <span id="result-wind" class="metric-value">--</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Humidity</span>
+            <span id="result-humidity" class="metric-value">--</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

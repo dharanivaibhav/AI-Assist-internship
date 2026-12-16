@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Welcome — Student Task Manager{% endblock %}
+{% block content %}
+<section class="card hero-card">
+  <h1>Organize Your Study Tasks Securely</h1>
+  <p>
+    Create your personal student account to add, edit, complete, and manage daily
+    assignments backed by SQLite and hashed authentication.
+  </p>
+  <div class="actions-row">
+    <a class="btn-primary" href="{{ url_for('register') }}">Create Account</a>
+    <a class="btn-secondary" href="{{ url_for('login') }}">Log In</a>
+  </div>
+</section>
+{% endblock %}
