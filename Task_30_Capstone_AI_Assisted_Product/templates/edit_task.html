@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Edit Task — Student Productivity Planner{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>Edit Task</h1>
+  <form action="{{ url_for('edit_task', task_id=task.id) }}" method="post" class="stack-form">
+    <div class="form-group">
+      <label for="title">Task Title</label>
+      <input id="title" name="title" type="text" value="{{ task.title }}" maxlength="120" required />
+    </div>
+    <div class="form-group">
+      <label for="description">Notes / Description</label>
+      <textarea id="description" name="description" rows="3" maxlength="500">{{ task.description }}</textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          <option value="low" {% if task.priority == "low" %}selected{% endif %}>Low</option>
+          <option value="medium" {% if task.priority == "medium" %}selected{% endif %}>Medium</option>
+          <option value="high" {% if task.priority == "high" %}selected{% endif %}>High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="due_date">Due Date</label>
+        <input id="due_date" name="due_date" type="date" value="{{ task.due_date }}" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="completed">
+        <input id="completed" name="completed" type="checkbox" {% if task.completed %}checked{% endif %} />
+        Completed
+      </label>
+    </div>
+    <div class="actions-row">
+      <button type="submit" class="btn-primary">Save Changes</button>
+      <a class="btn-outline-dark" href="{{ url_for('dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

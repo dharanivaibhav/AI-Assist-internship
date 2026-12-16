@@ -1,0 +1,16 @@
+2026-12-16 12:40:11 | INFO | incident.buggy_app | POST /tasks received payload={'priority': 'high', 'title': 'Verify backup logs'}
+2026-12-16 12:40:11 | INFO | incident.buggy_app | Created task id=1
+2026-12-16 12:40:11 | INFO | incident.buggy_app | POST /tasks received payload={'priority': 'high'}
+2026-12-16 12:40:11 | ERROR | incident.buggy_app | Unhandled error in POST /tasks: 'NoneType' object has no attribute 'strip'
+Traceback (most recent call last):
+  File "E:\Dharani\internship\ai-assisted-dev-internship\Task_29_Debugging_A_Production_Like_Incident\incident_reproduction\buggy_app.py", line 42, in create_task
+    title = payload.get("title").strip()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+2026-12-16 12:40:11 | INFO | incident.buggy_app | GET /tasks/999 requested
+2026-12-16 12:40:11 | ERROR | incident.buggy_app | Unhandled error in GET /tasks/999: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "E:\Dharani\internship\ai-assisted-dev-internship\Task_29_Debugging_A_Production_Like_Incident\incident_reproduction\buggy_app.py", line 58, in get_task
+    summary = f"#{task['id']}: {task['title']}"
+                  ~~~~^^^^^^
+TypeError: 'NoneType' object is not subscriptable

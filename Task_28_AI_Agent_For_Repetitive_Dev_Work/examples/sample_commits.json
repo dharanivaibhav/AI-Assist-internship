@@ -1,0 +1,32 @@
+[
+  {
+    "hash": "a1b2c3d",
+    "message": "feat(auth): add password hashing with Werkzeug",
+    "date": "2026-12-10"
+  },
+  {
+    "hash": "e4f5g6h",
+    "message": "fix(tasks): reject whitespace-only task titles",
+    "date": "2026-12-11"
+  },
+  {
+    "hash": "i7j8k9l",
+    "message": "docs: add setup and pytest instructions to README",
+    "date": "2026-12-12"
+  },
+  {
+    "hash": "m1n2o3p",
+    "message": "refactor(db): extract parameterized SQL query helper",
+    "date": "2026-12-13"
+  },
+  {
+    "hash": "q4r5s6t",
+    "message": "test(auth): add cross-user isolation unit tests",
+    "date": "2026-12-14"
+  },
+  {
+    "hash": "u7v8w9x",
+    "message": "Update .gitignore for local environments",
+    "date": "2026-12-15"
+  }
+]

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Welcome — Student Productivity Planner{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>Plan Your Academic Work With Clarity</h1>
+  <p>
+    Track daily study tasks with priorities, due dates, status filters, keyword search,
+    and a live productivity summary inside your private student account.
+  </p>
+  <div class="actions-row">
+    <a class="btn-primary" href="{{ url_for('register') }}">Get Started</a>
+    <a class="btn-secondary" href="{{ url_for('login') }}">Log In</a>
+  </div>
+</section>
+
+<section class="features-grid">
+  <article class="card">
+    <h2>Priorities &amp; Due Dates</h2>
+    <p>Organize coursework into low, medium, and high priorities with clear deadlines.</p>
+  </article>
+  <article class="card">
+    <h2>Search &amp; Filters</h2>
+    <p>Filter pending or completed tasks and locate assignments instantly by keyword.</p>
+  </article>
+  <article class="card">
+    <h2>Private &amp; Secure</h2>
+    <p>Salted password hashing and session-isolated SQLite storage protect your tasks.</p>
+  </article>
+</section>
+{% endblock %}
